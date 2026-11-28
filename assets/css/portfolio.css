@@ -54,6 +54,14 @@ p { margin: 0 0 15px; }
 .interests { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 19px 0; }
 .interests li { font-size: .8rem; line-height: 1.6; padding: 3px 10px; border-radius: 99px; color: var(--chip-text); background: var(--chip); }
 .resource-note, .section-note { color: var(--muted); font-size: .88rem; }
+.open-science-note {
+  margin-top: 18px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--soft);
+  font-size: .95rem;
+}
 .publication-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 6px; }
 .publication-filters button { padding: 4px 11px; font-size: .79rem; border: 1px solid var(--border); border-radius: 5px; color: var(--muted); background: transparent; cursor: pointer; }
 .publication-filters button:hover, .publication-filters button[aria-pressed="true"] { color: var(--chip-text); border-color: var(--chip-text); background: var(--chip); }
