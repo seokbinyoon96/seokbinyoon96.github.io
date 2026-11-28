@@ -58,7 +58,7 @@ p { margin: 0 0 15px; }
   margin-top: 18px;
   padding: 13px 16px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 7px;
   background: var(--soft);
   font-size: .95rem;
 }
