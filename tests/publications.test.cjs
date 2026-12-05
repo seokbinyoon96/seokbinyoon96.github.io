@@ -44,7 +44,7 @@ test('real bibliography: full names, short venues, figures and publication links
   for (const p of papers) {
     assert.ok(fs.existsSync(p.image), p.image);
     if (p.id === 'aziz2026parsec') {
-      assert.equal(p.image, 'images/parsec-flowchart.png');
+      assert.equal(p.image, 'images/parsec-system2.png');
       for (const [name, scholarId] of Object.entries({
         'Arsyi Aziz': 'L82yG80AAAAJ', 'Alex Zongo': 'mqlbZecAAAAJ',
         'Iman Sharifi': '-ycaNLMAAAAJ', 'Aarifah Ullah': '-QAWJB4AAAAJ'
