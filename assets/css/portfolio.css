@@ -140,37 +140,46 @@ footer { border-top: 1px solid var(--border); margin-top: 40px; }
 
 .brand-huggingface { background: url('../../images/icons/huggingface.svg') center / contain no-repeat; -webkit-mask: none; mask: none; }
 
-/* Transparent flight paths occupy existing whitespace around the profile. */
+/* Keep traffic in the page gutters, or in the open space by the portrait
+   and section title when the viewport is too narrow for outer gutters. */
 .air-traffic {
+  position: absolute;
   pointer-events: none;
   display: block;
   color: var(--link);
-  opacity: .31;
+  opacity: .69;
 }
-.air-traffic-pair {
-  position: absolute;
-  top: 0;
-  left: 184px;
-  width: calc(100% - 164px);
-  height: 170px;
+.air-traffic-forecast {
+  top: 0; left: 181px;
+  width: calc(100% - 159px);
+  height: 176px;
 }
-.air-traffic-distant { position: absolute; top: calc(100% + 16px); left: 0; width: 100%; height: 150px; opacity: .23; }
-@media (min-width: 1380px) {
-  .air-traffic-pair, .air-traffic-distant {
-    width: min(320px, calc((100vw - 1180px) / 2));
-    height: clamp(200px, 34vh, 320px);
+#about { position: relative; }
+.desktop-traffic {
+  right: 0; top: -25px;
+  width: min(54%, 390px);
+  height: 58px;
+}
+.mobile-traffic { display: none; }
+@media (min-width: 1360px) {
+  .air-traffic-forecast, .desktop-traffic {
+    width: min(360px, calc((100vw - 1180px) / 2));
+    height: clamp(260px, 46vh, 420px);
   }
-  .air-traffic-pair { left: auto; right: calc(100% + 16px); top: 32px; }
-  .air-traffic-distant { position: fixed; inset: auto 4px 12vh auto; }
+  .air-traffic-forecast { left: auto; right: calc(100% + 15px); top: 10px; }
+  .desktop-traffic { position: fixed; top: 25vh; right: 5px; }
 }
 @media (max-width: 860px) {
   .sidebar { position: relative; top: auto; }
-  .air-traffic-distant { display: none; }
-  .air-traffic-pair {
-    top: 0; left: auto; right: -8px;
-    width: calc((100% - 142px) / 2);
+  .air-traffic-forecast, .mobile-traffic {
+    display: block;
+    top: 0;
+    width: calc((100% - 150px) / 2);
     height: 142px;
   }
+  .air-traffic-forecast { left: -7px; }
+  .mobile-traffic { right: -7px; }
+  .desktop-traffic { display: none; }
 }
 @media (prefers-reduced-motion: reduce), print {
   .air-traffic { display: none; }
