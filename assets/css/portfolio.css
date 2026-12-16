@@ -139,3 +139,39 @@ footer { border-top: 1px solid var(--border); margin-top: 40px; }
 .brand-orcid { color: #a6ce39; --brand-icon: url('../../images/icons/orcid.svg'); }
 
 .brand-huggingface { background: url('../../images/icons/huggingface.svg') center / contain no-repeat; -webkit-mask: none; mask: none; }
+
+/* Transparent flight paths occupy existing whitespace around the profile. */
+.air-traffic {
+  pointer-events: none;
+  display: block;
+  color: var(--link);
+  opacity: .31;
+}
+.air-traffic-pair {
+  position: absolute;
+  top: 0;
+  left: 184px;
+  width: calc(100% - 164px);
+  height: 170px;
+}
+.air-traffic-distant { position: absolute; top: calc(100% + 16px); left: 0; width: 100%; height: 150px; opacity: .23; }
+@media (min-width: 1380px) {
+  .air-traffic-pair, .air-traffic-distant {
+    width: min(320px, calc((100vw - 1180px) / 2));
+    height: clamp(200px, 34vh, 320px);
+  }
+  .air-traffic-pair { left: auto; right: calc(100% + 16px); top: 32px; }
+  .air-traffic-distant { position: fixed; inset: auto 4px 12vh auto; }
+}
+@media (max-width: 860px) {
+  .sidebar { position: relative; top: auto; }
+  .air-traffic-distant { display: none; }
+  .air-traffic-pair {
+    top: 0; left: auto; right: -8px;
+    width: calc((100% - 142px) / 2);
+    height: 142px;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .air-traffic { display: none; }
+}
