@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
   --bg: #fff; --text: #41464b; --heading: #25292d; --muted: #6f7980;
-  --link: #004e4b; --border: #e3e7ea; --soft: #f4f7f8;
-  --chip: #e7f4f2; --chip-text: #004643; --award: #925117; --award-bg: #fff1e3;
+  --link: #003d00; --border: #e3e7ea; --soft: #f4f7f8;
+  --chip: #edf6ed; --chip-text: #003800; --award: #925117; --award-bg: #fff1e3;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
