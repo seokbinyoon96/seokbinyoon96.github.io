@@ -42,7 +42,7 @@ test('real bibliography: full names, short venues, figures and publication links
   assert.equal(papers.find(p => p.id === 'learning-to-explain').shortVenue, 'ATRDS');
   assert.deepEqual(papers.find(p => p.id === 'ditsg').links.map(l => l.label), ['arXiv', 'Project', 'Code']);
   for (const p of papers) {
-    if (p.id !== 'zongo2026generative') assert.ok(fs.existsSync(p.image), p.image);
+    assert.ok(fs.existsSync(p.image), p.image);
     if (p.id === 'aziz2026parsec') {
       assert.equal(p.image, 'images/parsec-system2.png');
       for (const [name, scholarId] of Object.entries({
@@ -54,12 +54,16 @@ test('real bibliography: full names, short venues, figures and publication links
         assert.equal(profile.searchParams.get('user'), scholarId);
       }
     } else if (p.id === 'zongo2026generative') {
-      assert.equal(p.image, '');
+      assert.equal(p.image, 'images/atc-trajectory-prediction.png');
       assert.deepEqual(p.authors.map(a => a.name), [
         'Alex Zongo', 'Mathurin Petit', 'Louis Brusset', 'Jordan Kam', 'Emir Torun',
         'Mahyar Ghazanfari', 'Seokbin Yoon', 'Nathan McNaughton', 'Alexandre Bayen', 'Peng Wei'
       ]);
-      assert.equal(p.links[0].url, 'https://arxiv.org/abs/2612.19422');
+      assert.deepEqual(p.links, [
+        { label: 'arXiv', url: 'https://arxiv.org/abs/2612.19422' },
+        { label: 'Project', url: 'https://alexzongo.com/publication/atc-trajectory-prediction' },
+        { label: 'Code', url: 'https://github.com/Alex-Zongo/atc-trajectory-prediction' }
+      ]);
       for (const [name, scholarId] of Object.entries({
         'Mathurin Petit': 'LvhwtRMAAAAJ', 'Jordan Kam': 'o4BMk98AAAAJ',
         'Alexandre Bayen': 'a5nY-pYAAAAJ', 'Mahyar Ghazanfari': 'Kisf4XsAAAAJ'
