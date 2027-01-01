@@ -33,16 +33,16 @@ test('missing metadata, duplicates and unsafe URLs', () => {
 });
 test('real bibliography: full names, short venues, figures and publication links', () => {
   const papers = parse(fs.readFileSync('data/publications.bib', 'utf8'), JSON.parse(fs.readFileSync('data/authors.json', 'utf8')));
-  assert.equal(papers.length, 13);
-  assert.equal(papers.filter(p => p.category === 'trajectory').length, 6);
+  assert.equal(papers.length, 14);
+  assert.equal(papers.filter(p => p.category === 'trajectory').length, 7);
   assert.equal(papers.filter(p => p.category === 'operations').length, 6);
   assert.deepEqual([...papers].sort((a,b) => b.year-a.year).slice(0,5).map(p => p.id),
-    ['ditsg','aziz2026parsec','radar-vision','airport-queue','maiformer']);
+    ['ditsg','zongo2026generative','aziz2026parsec','radar-vision','airport-queue']);
   assert.equal(papers.find(p => p.id === 'maiformer').shortVenue, 'T-ITS');
   assert.equal(papers.find(p => p.id === 'learning-to-explain').shortVenue, 'ATRDS');
   assert.deepEqual(papers.find(p => p.id === 'ditsg').links.map(l => l.label), ['arXiv', 'Project', 'Code']);
   for (const p of papers) {
-    assert.ok(fs.existsSync(p.image), p.image);
+    if (p.id !== 'zongo2026generative') assert.ok(fs.existsSync(p.image), p.image);
     if (p.id === 'aziz2026parsec') {
       assert.equal(p.image, 'images/parsec-system2.png');
       for (const [name, scholarId] of Object.entries({
@@ -53,10 +53,23 @@ test('real bibliography: full names, short venues, figures and publication links
         assert.equal(profile.hostname, 'scholar.google.com');
         assert.equal(profile.searchParams.get('user'), scholarId);
       }
+    } else if (p.id === 'zongo2026generative') {
+      assert.equal(p.image, '');
+      assert.deepEqual(p.authors.map(a => a.name), [
+        'Alex Zongo', 'Mathurin Petit', 'Louis Brusset', 'Jordan Kam', 'Emir Torun',
+        'Mahyar Ghazanfari', 'Seokbin Yoon', 'Nathan McNaughton', 'Alexandre Bayen', 'Peng Wei'
+      ]);
+      assert.equal(p.links[0].url, 'https://arxiv.org/abs/2612.19422');
+      for (const [name, scholarId] of Object.entries({
+        'Mathurin Petit': 'LvhwtRMAAAAJ', 'Jordan Kam': 'o4BMk98AAAAJ',
+        'Alexandre Bayen': 'a5nY-pYAAAAJ', 'Mahyar Ghazanfari': 'Kisf4XsAAAAJ'
+      })) {
+        assert.equal(new URL(p.authors.find(a => a.name === name).url).searchParams.get('user'), scholarId);
+      }
     } else {
       assert.ok(p.summary.length > 0);
     }
-    if (p.id !== 'aziz2026parsec' && p.id !== 'radar-atrs') assert.ok(p.links[0].url.startsWith('https://doi.org/'));
+    if (p.id !== 'aziz2026parsec' && p.id !== 'radar-atrs' && p.id !== 'zongo2026generative') assert.ok(p.links[0].url.startsWith('https://doi.org/'));
     for (const a of p.authors) assert.ok(!/\b[A-Z]\./.test(a.name), a.name);
     assert.ok(p.shortVenue.length > 0);
     assert.equal(p.authors.filter(a => a.me).length, 1);
